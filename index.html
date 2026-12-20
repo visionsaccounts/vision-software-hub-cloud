@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Software House — The Software Hub | Cloud Accounting SaaS</title>
+  <style>
+    :root { --navy: #0f294a; --blue: #1d4ed8; --bg: #eef2f6; --panel: #ffffff; --border: #cbd5e1; --text: #0f172a; --muted: #475569; --green: #15803d; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; }
+    .topbar { background: linear-gradient(90deg, var(--navy), #1e3a8a); color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand small { color: #93c5fd; font-weight: 600; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-err { background: #fee2e2; color: #991b1b; }
+    .container { max-width: 1220px; margin: 18px auto; padding: 0 14px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+    .org-card { border: 1px solid var(--border); border-radius: 6px; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .org-card-header { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 12px; }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-success { background: var(--green); color: #fff; border-color: var(--green); }
+    input, select { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; margin-top: 3px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { background: #e2e8f0; }
+    .menubar { background: #1e293b; color: #fff; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 14px; }
+    .menubar button { background: transparent; border: none; color: #e2e8f0; padding: 6px 10px; cursor: pointer; font-weight: 600; border-radius: 4px; }
+    .menubar button:hover, .menubar button.active { background: #334155; color: #fff; }
+    .footer { text-align: center; padding: 14px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 24px; background: #fff; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <h1>Vision Software House</h1>
+      <small>The Software Hub &bull; Multi-Tenant Cloud Accounting &amp; Inventory</small>
+    </div>
+    <div id="sessionControls">
+      <button class="btn" onclick="showScreen('superAdmin')">Super Admin Master Console</button>
+    </div>
+  </div>
+
+  <div id="loginScreen" class="container">
+    <div class="grid-3">
+      <div class="card">
+        <h3>Client Organization Cloud Login</h3>
+        <label>Organization ID <input id="loginOrgId" value="NOBLE-01" /></label><br/><br/>
+        <label>Username <input id="loginUser" value="admin.vision" /></label><br/><br/>
+        <label>Password <input id="loginPass" type="password" value="1234" /></label><br/><br/>
+        <button class="btn btn-primary" style="width:100%" onclick="loginOrg()">Sign In to Cloud Workspace</button>
+      </div>
+
+      <div class="card">
+        <h3>Start 14-Day Free Demo (New Organization)</h3>
+        <label>Company Name <input id="regName" placeholder="e.g. Lahore Feed Mills" /></label><br/><br/>
+        <label>Choose Plan
+          <select id="regPlan">
+            <option value="STANDARD">Standard — Rs. 5,000/mo | Rs. 60,000/yr (1 Admin + 2 Users)</option>
+            <option value="BUSINESS">Business — Rs. 10,000/mo | Rs. 90,000/yr (1 Admin + 4 Users)</option>
+            <option value="ENTERPRISE">Enterprise — Rs. 20,000/mo | Rs. 200,000/yr (1 Admin + 10 Users)</option>
+          </select>
+        </label><br/><br/>
+        <label>Admin Username <input id="regUser" placeholder="admin" /></label><br/><br/>
+        <button class="btn btn-success" style="width:100%" onclick="registerDemo()">Activate 14-Day Free Demo</button>
+      </div>
+
+      <div class="card">
+        <h3>Subscription Payment Accounts</h3>
+        <p>All plans include <strong>Unlimited Invoices</strong> &amp; <strong>14-Day Free Demo</strong>.</p>
+        <div style="background:#f1f5f9;padding:8px;border-radius:4px;margin-bottom:8px;">
+          <strong>JazzCash:</strong> 0300-4459543<br/>
+          <span>Account Title: <strong>Syed Muzahir Abbas Kazmi</strong></span>
+        </div>
+        <div style="background:#f1f5f9;padding:8px;border-radius:4px;margin-bottom:8px;">
+          <strong>EasyPaisa:</strong> 0304-5514786
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="showScreen('renewScreen')">Submit Payment TID / Renew License</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Quick Demo Organization Switchers (License Status Enforced)</h4>
+      <div class="grid-3" id="demoOrgCards"></div>
+    </div>
+  </div>
+
+  <div id="renewScreen" class="container hidden">
+    <div class="card" style="max-width:560px;margin:0 auto;">
+      <h3>License Renewal &amp; Payment Proof (TID)</h3>
+      <p>Send fee via <strong>JazzCash: 0300-4459543 (Syed Muzahir Abbas Kazmi)</strong> or <strong>EasyPaisa: 0304-5514786</strong> and submit your TID below:</p>
+      <label>Organization ID <input id="tidOrgId" value="APEX-03" /></label><br/><br/>
+      <label>Select Plan &amp; Billing Cycle
+        <select id="tidPlan">
+          <option value="STANDARD|MONTHLY|5000">Standard Monthly — Rs. 5,000 (1 Admin + 2 Users)</option>
+          <option value="STANDARD|YEARLY|60000">Standard Yearly — Rs. 60,000 (1 Admin + 2 Users)</option>
+          <option value="BUSINESS|MONTHLY|10000">Business Monthly — Rs. 10,000 (1 Admin + 4 Users)</option>
+          <option value="BUSINESS|YEARLY|90000">Business Yearly — Rs. 90,000 (1 Admin + 4 Users)</option>
+          <option value="ENTERPRISE|MONTHLY|20000">Enterprise Monthly — Rs. 20,000 (1 Admin + 10 Users)</option>
+          <option value="ENTERPRISE|YEARLY|200000">Enterprise Yearly — Rs. 200,000 (1 Admin + 10 Users)</option>
+        </select>
+      </label><br/><br/>
+      <label>Payment Gateway
+        <select id="tidGateway">
+          <option>JazzCash (0300-4459543 - Syed Muzahir Abbas Kazmi)</option>
+          <option>EasyPaisa (0304-5514786)</option>
+        </select>
+      </label><br/><br/>
+      <label>Transaction ID (TID) <input id="tidCode" placeholder="e.g. 098765432112" /></label><br/><br/>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-success" onclick="submitTid()">Submit TID for Verification</button>
+        <button class="btn" onclick="showScreen('loginScreen')">Back to Login</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="superAdmin" class="container hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h3 style="margin:0;">Super Admin Master License Manager</h3>
+          <small>Vision Software House — The Software Hub | Developer, CEO &amp; Sales Head: Syed Tasswar Abbas Kazmi</small>
+        </div>
+        <button class="btn" onclick="showScreen('loginScreen')">Exit Console</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Org ID</th><th>Organization Name</th><th>Plan</th><th>Seat Quota</th><th>Expiry Date</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="saOrgTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="appWorkspace" class="hidden">
+    <div class="menubar">
+      <button class="active" onclick="switchTab('dash', this)">Dashboard</button>
+      <button onclick="switchTab('accounts', this)">Chart of Accounts</button>
+      <button onclick="switchTab('invoices', this)">Sales / Purchase Invoices</button>
+      <button onclick="switchTab('vouchers', this)">Vouchers (CPV/CRV/BPV/BRV)</button>
+      <button onclick="switchTab('reports', this)">Financial Reports</button>
+      <button onclick="switchTab('users', this)">Users &amp; Plan Quota</button>
+    </div>
+    <div class="container">
+      <div id="tab-dash" class="card">
+        <h3 id="wsTitle">Organization Workspace</h3>
+        <p>Unlimited Invoices Active &bull; Multi-Tenant Cloud Database Ready</p>
+      </div>
+      <div id="tab-accounts" class="card hidden">
+        <h3>Chart of Accounts</h3>
+        <table><thead><tr><th>Code</th><th>Account Title</th><th>Type</th><th>Balance (PKR)</th></tr></thead><tbody id="accBody"></tbody></table>
+      </div>
+      <div id="tab-invoices" class="card hidden">
+        <h3>Sales &amp; Purchase Invoices (Unlimited)</h3>
+        <p>Create Sales (SI) and Purchase (PI) invoices with automatic ledger posting.</p>
+      </div>
+      <div id="tab-vouchers" class="card hidden">
+        <h3>Cash &amp; Bank Vouchers (CPV / CRV / BPV / BRV)</h3>
+        <p>Double-entry cash and bank receipt/payment vouchers.</p>
+      </div>
+      <div id="tab-reports" class="card hidden">
+        <h3>Financial Reports</h3>
+        <p>Party Ledger, Trial Balance, Profit &amp; Loss, Balance Sheet, Cash &amp; Bank Books.</p>
+      </div>
+      <div id="tab-users" class="card hidden">
+        <h3>Organization Users &amp; Seat Limits</h3>
+        <p id="quotaInfo"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>Vision Software House</strong> &mdash; <em>The Software Hub</em> &bull; Developer, CEO &amp; Sales Head: <strong>Syed Tasswar Abbas Kazmi</strong>
+  </div>
+
+  <script>
+    const PLANS = {
+      STANDARD: { name: 'Standard', monthly: 5000, yearly: 60000, admins: 1, users: 2 },
+      BUSINESS: { name: 'Business', monthly: 10000, yearly: 90000, admins: 1, users: 4 },
+      ENTERPRISE: { name: 'Enterprise', monthly: 20000, yearly: 200000, admins: 1, users: 10 }
+    };
+    const state = {
+      orgs: [
+        { id: 'NOBLE-01', name: 'Noble Poultry & Feed', city: 'Johar Town, Lahore', user: 'admin.vision', plan: 'ENTERPRISE', expiry: '2027-06-30', status: 'ACTIVE', accounts: [
+          { code: '1001', title: 'Cash In Hand', type: 'CASH', bal: '485,000 Dr' },
+          { code: '1101', title: 'Meezan Bank Ltd', type: 'BANK', bal: '1,920,000 Dr' },
+          { code: '2001', title: 'Big Bird Foods', type: 'CUSTOMER', bal: '640,000 Dr' },
+          { code: '3001', title: 'Al Hammad Poultry', type: 'SUPPLIER', bal: '310,000 Cr' }
+        ]},
+        { id: 'ALMADINA-02', name: 'Al-Madina Rice & Flour Mills', city: 'GT Road, Gujranwala', user: 'admin.madina', plan: 'BUSINESS', expiry: '2027-03-15', status: 'ACTIVE', accounts: [
+          { code: '1001', title: 'Cash In Hand', type: 'CASH', bal: '210,000 Dr' }
+        ]},
+        { id: 'APEX-03', name: 'Apex Pharma & Surgical Distributors', city: 'Clifton Block 4, Karachi', user: 'admin.apex', plan: 'ENTERPRISE', expiry: '2026-11-01', status: 'EXPIRED', accounts: [] }
+      ]
+    };
+    function showScreen(id) {
+      ['loginScreen', 'renewScreen', 'superAdmin', 'appWorkspace'].forEach(s => document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      renderAll();
+    }
+    function renderAll() {
+      document.getElementById('demoOrgCards').innerHTML = state.orgs.map(o => {
+        const p = PLANS[o.plan];
+        const locked = o.status !== 'ACTIVE' && o.status !== 'TRIAL';
+        return `<div class="org-card">
+          <div class="org-card-header">
+            <span class="badge" style="background:#e2e8f0;">${o.id}</span>
+            <span class="badge ${locked ? 'badge-err' : 'badge-ok'}">${p.name} &bull; ${locked ? 'Locked (Expired)' : 'Exp ' + o.expiry}</span>
+          </div>
+          <div><strong>${o.name}</strong><br/><small>${o.city} &bull; User: ${o.user}</small></div>
+          <div style="display:flex;gap:6px;">
+            ${locked ? `<button class="btn" disabled>Locked (Expired)</button><button class="btn btn-primary" onclick="openRenew('${o.id}')">Renew</button>` : `<button class="btn btn-primary" style="width:100%" onclick="launchOrg('${o.id}')">Launch ${o.id}</button>`}
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('saOrgTable').innerHTML = state.orgs.map(o => {
+        const p = PLANS[o.plan];
+        return `<tr><td><strong>${o.id}</strong></td><td>${o.name}</td><td>${p.name} (Rs. ${p.monthly.toLocaleString()}/mo)</td><td>${p.admins} Admin + ${p.users} Users</td><td>${o.expiry}</td><td>${o.status}</td><td><button class="btn btn-success" onclick="extendOrg('${o.id}', 30)">+30d</button> <button class="btn btn-primary" onclick="extendOrg('${o.id}', 365)">+1yr</button></td></tr>`;
+      }).join('');
+    }
+    function launchOrg(id) {
+      const org = state.orgs.find(x => x.id === id);
+      if (!org || (org.status !== 'ACTIVE' && org.status !== 'TRIAL')) { openRenew(id); return; }
+      const p = PLANS[org.plan];
+      showScreen('appWorkspace');
+      document.getElementById('wsTitle').textContent = `${org.name} (${org.id}) — ${p.name} Plan`;
+      document.getElementById('quotaInfo').textContent = `Plan Quota: ${p.admins} Admin + ${p.users} Staff Users | Unlimited Invoices | Expires: ${org.expiry}`;
+      document.getElementById('accBody').innerHTML = org.accounts.map(a => `<tr><td>${a.code}</td><td>${a.title}</td><td>${a.type}</td><td>${a.bal}</td></tr>`).join('');
+      document.getElementById('sessionControls').innerHTML = `<span class="badge badge-ok">${org.id} &bull; ${p.name}</span> <button class="btn" onclick="logout()">Switch Organization</button>`;
+    }
+    function logout() { document.getElementById('sessionControls').innerHTML = `<button class="btn" onclick="showScreen('superAdmin')">Super Admin Master Console</button>`; showScreen('loginScreen'); }
+    function loginOrg() { launchOrg(document.getElementById('loginOrgId').value.trim().toUpperCase()); }
+    function registerDemo() {
+      const name = document.getElementById('regName').value.trim();
+      const plan = document.getElementById('regPlan').value;
+      const user = document.getElementById('regUser').value.trim() || 'admin';
+      if (!name) return alert('Enter Company Name');
+      const id = 'ORG-' + Math.floor(100 + Math.random() * 900);
+      const exp = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+      state.orgs.unshift({ id, name, city: 'Cloud Tenant', user, plan, expiry: exp, status: 'TRIAL', accounts: [{ code: '1001', title: 'Cash In Hand', type: 'CASH', bal: '0 Dr' }] });
+      alert(`14-Day Free Demo Activated! Your Organization ID is ${id}`);
+      launchOrg(id);
+    }
+    function openRenew(id) { document.getElementById('tidOrgId').value = id; showScreen('renewScreen'); }
+    function submitTid() {
+      const id = document.getElementById('tidOrgId').value.trim().toUpperCase();
+      const tid = document.getElementById('tidCode').value.trim();
+      if (!tid) return alert('Please enter your JazzCash or EasyPaisa Transaction ID (TID).');
+      alert(`Payment TID (${tid}) submitted for ${id}. Approve it in Super Admin Master Console to unlock immediately.`);
+      showScreen('superAdmin');
+    }
+    function extendOrg(id, days) {
+      const org = state.orgs.find(x => x.id === id);
+      const base = new Date();
+      base.setDate(base.getDate() + days);
+      org.expiry = base.toISOString().slice(0, 10);
+      org.status = 'ACTIVE';
+      renderAll();
+    }
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.menubar button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['dash', 'accounts', 'invoices', 'vouchers', 'reports', 'users'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+    }
+    renderAll();
+  </script>
+</body>
+</html>
